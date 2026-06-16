@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sorteio da Charifa</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="particles"></div>
+
+  <div class="container">
+
+    <!-- Header -->
+    <header class="header">
+      <span class="crown">🎰</span>
+      <h1 id="eventTitle">Sorteios</h1>
+      <p id="eventSubtitle">Boa sorte a todos os participantes!</p>
+    </header>
+
+    <!-- Configuração -->
+    <section class="section">
+      <div class="section-title">⚙️ Configuração</div>
+      <div class="config-grid">
+
+        <input type="text" id="inputTitle" placeholder="Nome do evento (ex: Charifa do João)" maxlength="50">
+
+        <div class="prize-input-group">
+          <span class="prize-icon">🎁</span>
+          <input type="text" id="inputPrize" placeholder="Prêmio (ex: PS5, R$ 500, Viagem...)">
+        </div>
+
+        <div class="range-row">
+          <div class="range-field">
+            <label class="range-label" for="rangeMin">Número mínimo</label>
+            <input type="number" id="rangeMin" value="1" min="0">
+          </div>
+          <div class="range-sep">até</div>
+          <div class="range-field">
+            <label class="range-label" for="rangeMax">Número máximo</label>
+            <input type="number" id="rangeMax" value="100" min="1">
+          </div>
+        </div>
+
+        <button class="btn btn-ghost" id="applyConfigBtn">✅ Aplicar configurações</button>
+      </div>
+    </section>
+
+    <!-- Participantes / Cotas -->
+    <section class="section">
+      <div class="section-title">
+        🎟️ Cotas por participante
+        <span class="count-badge" id="countBadge">0</span>
+      </div>
+
+      <div class="add-participant-form">
+        <input type="text" id="inputName" placeholder="Nome do participante..." maxlength="50">
+        <div class="cotas-row">
+          <input type="number" id="inputCotaMin" placeholder="Cota de" min="0">
+          <span class="cotas-sep">até</span>
+          <input type="number" id="inputCotaMax" placeholder="Cota até" min="0">
+          <button class="btn btn-gold btn-sm" id="addBtn">＋ Adicionar</button>
+        </div>
+      </div>
+
+      <div class="flex-row">
+        <button class="btn btn-ghost flex-1" id="importToggleBtn">📋 Importar lista</button>
+        <button class="btn btn-danger" id="clearAllBtn">🗑️ Limpar</button>
+      </div>
+
+      <div class="import-area" id="importArea">
+        <p class="import-hint">Um participante por linha. Formato: <code>Nome,início,fim</code><br>Ex: <code>Maria Silva,1,10</code></p>
+        <textarea id="importText" placeholder="Maria Silva,1,10
+João Santos,11,25
+Pedro Lima,26,40"></textarea>
+        <div class="flex-row import-actions">
+          <button class="btn btn-purple flex-1" id="importConfirmBtn">Importar</button>
+          <button class="btn btn-ghost" id="importCancelBtn">Cancelar</button>
+        </div>
+      </div>
+
+      <div id="participantsList"></div>
+    </section>
+
+    <!-- Sorteio -->
+    <section class="section">
+      <div class="section-title">🎲 Sorteio</div>
+      <div class="draw-area">
+
+        <div class="drum" id="drum">
+          <div class="drum-label" id="drumLabel">AGUARDANDO SORTEIO</div>
+          <div class="drum-number" id="drumNumber">—</div>
+          <div class="drum-winner-name hidden" id="drumWinnerName"></div>
+        </div>
+
+        <button class="btn btn-gold draw-btn" id="drawBtn">🎰 Sortear Agora!</button>
+        <button class="btn btn-ghost draw-btn hidden" id="drawAgainBtn">🔄 Sortear novamente</button>
+      </div>
+    </section>
+
+    <!-- Resultado -->
+    <section class="section hidden" id="winnerSection">
+      <div class="section-title">🏆 Resultado</div>
+      <div class="winner-card" id="winnerCard"></div>
+    </section>
+
+    <!-- Histórico -->
+    <section class="section hidden" id="historySection">
+      <div class="section-title">📜 Histórico de sorteios</div>
+      <div class="history-list" id="historyList"></div>
+      <div class="history-footer">
+        <button class="btn btn-ghost btn-full" id="clearHistoryBtn">🗑️ Limpar histórico</button>
+      </div>
+    </section>
+
+  </div>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
